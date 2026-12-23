@@ -46,6 +46,11 @@ function navigateTo(url) {
 // Handle Browser Back/Forward
 function handlePopState(event) {
   const newPathname = location.pathname;
+  // A full load restores the donation demo script after in-page navigation.
+  if (newPathname.endsWith("/donate.html")) {
+    location.reload();
+    return;
+  }
   console.log(
     `Popstate event: considering navigation from ${currentPathname} to ${newPathname}`
   );
