@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donate - FutureSeeds</title>
+    <title>Donation Demo - FutureSeeds</title>
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#4CAF50">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,105 +19,56 @@
 </head>
 
 <body>
-
+    <header></header>
 
     <main class="container my-5">
         <section class="donate-hero">
             <div class="donation-header">
-                <h1>Make a Difference with Your Donation</h1>
-                <p>Your donation helps us continue our mission to provide education and healthcare for children in need.
+                <h1>Donation Demo</h1>
+                <p class="alert alert-info" id="demoNotice">
+                    FutureSeeds is a portfolio project, not a live donation service.
+                    No donations or personal information are collected.
                 </p>
             </div>
 
-            <div class="form_container">
-                <form id="donationForm" novalidate>
-                    <div class="get_in_touch">Donate Now</div>
+            <div class="form_container" id="donationDemo" aria-describedby="demoNotice">
+                <h2 class="get_in_touch">Preview a Donation</h2>
 
-                    <!-- Donation Type -->
-                    <div class="form-group">
-                        <label for="donationType" class="formko">Donation Type</label>
+                <fieldset class="form-group">
+                    <legend class="formko">Donation Type</legend>
+                    <div class="btn-group w-100">
+                        <input type="radio" class="btn-check" name="donationType" id="oneTime" checked>
+                        <label class="btn custom-btn-green" for="oneTime">One-Time</label>
+                        <input type="radio" class="btn-check" name="donationType" id="monthly">
+                        <label class="btn custom-btn-green" for="monthly">Monthly</label>
+                    </div>
+                </fieldset>
 
+                <fieldset class="form-group">
+                    <legend class="formko">Example Amount</legend>
+                    <div class="amount-options">
+                        <button type="button" class="amount-btn custom-btn-green active" data-amount="20" aria-pressed="true">$20</button>
+                        <button type="button" class="amount-btn custom-btn-green" data-amount="50" aria-pressed="false">$50</button>
+                        <button type="button" class="amount-btn custom-btn-green" data-amount="100" aria-pressed="false">$100</button>
+                        <button type="button" class="amount-btn custom-btn-green" data-amount="500" aria-pressed="false">$500</button>
+                    </div>
+                </fieldset>
 
-                        <div class="btn-group w-100">
-                            <input type="radio" class="btn-check" name="donationType" id="oneTime" autocomplete="off"
-                                checked>
-                            <label class="btn custom-btn-green" for="oneTime">One-Time</label>
+                <div class="selected-amount-container" aria-live="polite">
+                    <span class="selected-amount-label">Selected Amount:</span>
+                    <span id="selectedAmount">$20</span>
+                </div>
 
-                            <input type="radio" class="btn-check" name="donationType" id="monthly" autocomplete="off">
-                            <label class="btn custom-btn-green" for="monthly">Monthly</label>
-                        </div>
-
-                        <!-- Amount buttons -->
-                        <div class="amount-options">
-                            <button type="button" class="amount-btn custom-btn-green" data-amount="20">$20</button>
-                            <button type="button" class="amount-btn custom-btn-green" data-amount="50">$50</button>
-                            <button type="button" class="amount-btn custom-btn-green" data-amount="100">$100</button>
-                            <button type="button" class="amount-btn custom-btn-green" data-amount="500">$500</button>
-                            <input type="number" class="form-control custom-amount ms-2" id="customAmount"
-                                placeholder="Custom amount" min="0">
-                        </div>
-
-                        <!-- Donation Summary -->
-                        <div class="selected-amount-container">
-                            <span class="selected-amount-label">Selected Amount:</span>
-                            <span id="selectedAmount">$20</span>
-                        </div>
-
-                        <!-- Your Information -->
-                        <div class="form-group">
-                            <label for="firstName" class="formko">First Name</label>
-                            <input type="text" class="form-control" id="firstName" placeholder="Enter your first name"
-                                required>
-                            <div class="invalid-feedback">Please enter your first name.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="lastName" class="formko">Last Name</label>
-                            <input type="text" class="form-control" id="lastName" placeholder="Enter your last name"
-                                required>
-                            <div class="invalid-feedback">Please enter your last name.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="email" class="formko">Email</label>
-                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
-                            <div class="invalid-feedback">Please enter a valid email address.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="cardNumber" class="formko">Card Number</label>
-                            <input type="float" class="form-control" id="cardNumber"
-                                placeholder="Enter your card number" required maxlength="16">
-                            <div class="invalid-feedback">Please enter a valid 16-digit card number.</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="expiryDate" class="formko">Expiration Date</label>
-                            <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required
-                                maxlength="5">
-                            <div class="invalid-feedback">Please enter a valid expiration date (MM/YY).</div>
-                        </div>
-
-                        <div class="form-group position-relative">
-                            <label for="cvv" class="formko">CVV</label>
-                            <input type="password" class="form-control" id="cvv" placeholder="CVV" required
-                                maxlength="3">
-                            <span class="toggle-cvv-eye">
-                                <i id="cvv-eye" class="fas fa-eye-slash"></i>
-                            </span>
-                            <div class="invalid-feedback">Please enter a valid CVV.</div>
-                        </div>
-
-                        <div class="form-group mt-3">
-                            <button type="submit" class="btn btn-primary w-100">Donate Now</button>
-                        </div>
-
-                        <!-- Error alert -->
-                        <div id="amountAlert" class="alert alert-danger d-none mt-3">Please enter a valid amount greater
-                            than or equal to $0.</div>
-                </form>
+                <p class="text-muted">Personal and payment fields are omitted in this demo.</p>
+                <button type="button" id="previewDonation" class="btn btn-primary w-100" disabled>
+                    Preview Demo
+                </button>
+                <p id="demoResult" class="mt-3" role="status"></p>
+                <noscript><p>JavaScript is required for the interactive preview. No payment is available.</p></noscript>
             </div>
         </section>
     </main>
     <footer></footer>
-    <!-- Dynamic Modal Container -->
-    <div id="dynamicModalContainer"></div>
 
 
 
@@ -129,7 +80,6 @@
 
 
     <script src="./js/donate.js"></script>
-    <script src="./js/modal.js"></script>
     <script>
         // Register Service Worker
         if ('serviceWorker' in navigator) {
